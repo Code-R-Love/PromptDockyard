@@ -1,0 +1,24 @@
+name: Recipe idea
+description: Suggest a concrete task and a way to check its result.
+title: "[Recipe] "
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What task should this help with?
+      description: Who needs it and what would a useful output look like?
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Synthetic example input and expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: checks
+    attributes:
+      label: How would you check it?
+      description: Include a failure case. Distinguish text checks from human review.
+    validations:
+      required: true

@@ -1,0 +1,3 @@
+Extract invoice details from the supplied source.
+Return only JSON with vendor, invoice_number, currency, and total.
+Use null for missing values. Do not invent unknown information.

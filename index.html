@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142d2b">
+  <meta name="description" content="A free, local prompt workbench. Browse 24 original recipes, fill variables, compare revisions, and test answers. No account, API key, or dependencies.">
+  <meta property="og:title" content="PromptDockyard — Give your prompts a better launch.">
+  <meta property="og:description" content="24 original recipes. A real workbench. Build, compare, and test reusable AI instructions in your browser.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://code-r-love.github.io/PromptDockyard/">
+  <meta property="og:image" content="https://code-r-love.github.io/PromptDockyard/assets/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>PromptDockyard — Build prompts you can improve.</title>
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#workbench">Skip to workbench</a>
+  <header class="site-header wrap">
+    <a class="brand" href="./" aria-label="PromptDockyard home"><span class="brand-mark" aria-hidden="true">▤</span> Prompt<span>Dockyard</span><small>OPEN SOURCE</small></a>
+    <nav aria-label="Main"><a href="#workbench">Workbench</a><a href="#how-it-works">How it works</a><a href="https://github.com/Code-R-Love/PromptDockyard" class="github-link">GitHub <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> YOUR NEXT GOOD PROMPT STARTS HERE</p>
+        <h1 id="hero-title">Less prompt<br>hoarding.<br><span>More good work.</span></h1>
+        <p class="hero-description">An open workshop for reusable AI instructions.<br> Start with a recipe. Make it yours. Check what comes back.</p>
+        <div class="hero-actions"><a class="button primary" href="#workbench">Open the workbench <span aria-hidden="true">↘</span></a><a href="https://github.com/Code-R-Love/PromptDockyard" class="quiet-link">Explore the source ↗</a></div>
+        <p class="hero-footnote">No account. No API key. Your drafts stay in this browser.</p>
+      </div>
+      <div class="hero-art" aria-label="The workflow: recipe, variables, checks, ready to use">
+        <div class="art-top"><span class="mini-label">THE PROMPT LIFECYCLE</span><span class="coordinate">PD / 001</span></div>
+        <div class="flow-row"><span class="flow-number">01</span><div><strong>Find a starting point.</strong><span>24 original, editable recipes</span></div><span class="flow-icon">▤</span></div>
+        <div class="flow-line"></div>
+        <div class="flow-row"><span class="flow-number">02</span><div><strong>Give it real context.</strong><span>Fill variables. Set boundaries.</span></div><span class="flow-icon">{ }</span></div>
+        <div class="flow-line"></div>
+        <div class="flow-row"><span class="flow-number">03</span><div><strong>Check the result.</strong><span>Compare revisions. Test answers.</span></div><span class="flow-icon">✓</span></div>
+        <div class="art-bottom"><span class="live-dot"></span><strong>READY FOR YOUR NEXT ITERATION</strong><span>↗</span></div>
+      </div>
+    </section>
+    <div class="trust-strip"><div class="wrap"><span><b>24</b> original recipes</span><span><b>0</b> runtime dependencies</span><span><b>100%</b> editable</span><span><b>MIT</b> licensed</span></div></div>
+    <section id="workbench" class="workbench-section wrap" aria-labelledby="workbench-title">
+      <div class="section-heading"><div><p class="eyebrow">PICK. ADAPT. ITERATE.</p><h2 id="workbench-title">Your workbench.</h2></div><div class="save-status"><span class="live-dot"></span><span id="save-status" role="status">Starting…</span></div></div>
+      <div class="workspace">
+        <aside class="library" aria-labelledby="library-title">
+          <div class="library-top"><h3 id="library-title">Recipe library <span id="recipe-count">24</span></h3><label class="search-label" for="search">Search recipes</label><input id="search" type="search" placeholder="Search a task or keyword…" autocomplete="off"><div class="library-filters"><label for="category">Category</label><select id="category"><option value="All">All categories</option></select><button id="favorites-filter" class="favorite-filter" aria-pressed="false" title="Show favorites">☆ <span>Favorites</span></button></div></div>
+          <div id="recipe-list" class="recipe-list" aria-live="polite"></div>
+          <button id="new-prompt" class="new-prompt">＋ Start from a blank prompt</button>
+        </aside>
+        <div class="editor-shell">
+          <div class="editor-heading"><div><span class="mini-label" id="current-category">RESEARCH</span><h3 id="current-title">Evidence-first research brief</h3><p id="current-description">Loading the original recipe library…</p></div><button id="favorite" class="icon-button" aria-label="Favorite current recipe" aria-pressed="false">☆</button></div>
+          <div class="tabs" role="tablist" aria-label="Prompt tools"><button role="tab" id="tab-build" aria-controls="panel-build" aria-selected="true" data-tab="build">01 <span>Build</span></button><button role="tab" id="tab-inspect" aria-controls="panel-inspect" aria-selected="false" tabindex="-1" data-tab="inspect">02 <span>Inspect</span><span id="issue-badge" class="badge">0</span></button><button role="tab" id="tab-compare" aria-controls="panel-compare" aria-selected="false" tabindex="-1" data-tab="compare">03 <span>Compare</span></button><button role="tab" id="tab-test" aria-controls="panel-test" aria-selected="false" tabindex="-1" data-tab="test">04 <span>Test bench</span></button></div>
+          <div id="panel-build" role="tabpanel" aria-labelledby="tab-build" class="tool-panel">
+            <div class="panel-intro"><h4>Make the recipe yours.</h4><span id="prompt-stats" class="mono"></span></div>
+            <label class="field-label" for="project-title">Project name</label><input id="project-title" maxlength="200" type="text">
+            <div class="build-columns"><div class="build-input"><label class="field-label" for="prompt">Instruction template <span>Use {{variable_name}} for placeholders</span></label><textarea id="prompt" maxlength="100000" spellcheck="false" class="code-input" rows="17"></textarea><div class="variable-heading"><h4>Variables</h4><button id="example-values" class="text-button">Load sample inputs</button></div><div id="variables"></div></div><div class="build-output"><div class="preview-heading"><h4>Ready-to-copy prompt</h4><span id="variable-status" class="small-pill"></span></div><pre id="preview" class="preview" tabindex="0"></pre><p class="muted small">Rendered locally. Copy into the AI tool you choose.</p></div></div>
+            <div class="action-row"><button id="copy-prompt" class="button primary">Copy prompt <span aria-hidden="true">↗</span></button><label for="export-format" class="sr-only">Export format</label><select id="export-format"><option value="markdown">Markdown</option><option value="text">Plain text</option><option value="agents">AGENTS.md</option><option value="claude">CLAUDE.md</option><option value="json">Chat messages JSON</option></select><button id="download-prompt" class="button secondary">Download</button><button id="snapshot" class="text-button push-right">Save a snapshot ＋</button></div>
+            <p class="muted small">Agent-file exports are formatting aids. Review paths, commands, and applicability before using them in a repository.</p>
+          </div>
+          <div id="panel-inspect" role="tabpanel" aria-labelledby="tab-inspect" class="tool-panel" hidden>
+            <div class="panel-intro"><h4>A second look before you send.</h4><span class="small-pill">LOCAL HEURISTICS</span></div><p class="muted">Checks catch common omissions and a few credential patterns. They do not measure prompt quality, guarantee safety, or predict model behavior.</p><div id="inspection" class="inspection"></div><h4 class="review-heading">Human review questions</h4><ul id="review-questions" class="review-questions"></ul>
+          </div>
+          <div id="panel-compare" role="tabpanel" aria-labelledby="tab-compare" class="tool-panel" hidden>
+            <div class="panel-intro"><h4>See exactly what changed.</h4><button id="use-current-baseline" class="text-button">Set current as baseline</button></div><label class="field-label" for="baseline">Baseline prompt <span>Paste a previous version or choose a snapshot below</span></label><textarea id="baseline" class="code-input" rows="7" maxlength="100000" spellcheck="false"></textarea><div class="snapshot-row"><label for="snapshot-list">Saved snapshots</label><select id="snapshot-list"><option value="">Choose a snapshot…</option></select></div><div class="diff-heading"><h4>Baseline → current rendered prompt</h4><span id="diff-stats" class="mono"></span></div><div id="diff" class="diff" tabindex="0" aria-label="Line comparison"></div><p class="muted small">Line-level comparison shows textual changes, not which version performs better. Snapshots preserve rendered text, up to 20 per project.</p>
+          </div>
+          <div id="panel-test" role="tabpanel" aria-labelledby="tab-test" class="tool-panel" hidden>
+            <div class="panel-intro"><h4>Give the answer a concrete test.</h4><span class="small-pill">NO MODEL CALLS</span></div><p class="muted">Run your prompt in your chosen AI tool, then paste its response here. These checks verify text and format; review factual accuracy and usefulness separately.</p><label class="field-label" for="answer">Model response</label><textarea id="answer" rows="8" maxlength="100000" placeholder="Paste a real response to test…"></textarea><div class="rules-heading"><h4>Response checks</h4><button id="add-rule" class="text-button">＋ Add check</button></div><div id="rules"></div><div class="action-row"><button id="run-tests" class="button primary">Run checks →</button><button id="download-report" class="button secondary" disabled>Download report</button></div><div id="test-results" aria-live="polite"></div>
+          </div>
+          <div class="project-toolbar"><span class="small muted">Keep your work portable.</span><div><button id="export-project" class="text-button">Export project ↓</button><button id="import-project" class="text-button">Import project ↑</button><input id="import-file" type="file" accept=".json,application/json" hidden></div></div>
+        </div>
+      </div>
+      <noscript><p>This workbench needs JavaScript. All recipes are also available as plain JSON in the GitHub repository.</p></noscript>
+      <div id="load-error" class="error-box" hidden></div>
+    </section>
+    <section id="how-it-works" class="how-section wrap" aria-labelledby="how-title"><div class="section-heading"><div><p class="eyebrow">SMALL TOOL. CLEAR BOUNDARIES.</p><h2 id="how-title">Built to be useful.</h2></div><p class="section-aside">A workshop, not a magic formula.<br>Better inputs. Visible changes. Honest checks.</p></div><div class="feature-grid"><article><span class="feature-number">01 / ORIGINAL</span><h3>Recipes you can own.</h3><p>Original instructions with example inputs and review questions. Edit, remix, and contribute under the MIT license.</p></article><article><span class="feature-number">02 / LOCAL</span><h3>Your work stays here.</h3><p>No analytics, account, or model requests. Drafts use this browser’s storage. Export a project to back it up or move devices.</p></article><article><span class="feature-number">03 / PORTABLE</span><h3>Take the prompt with you.</h3><p>Export Markdown, plain text, agent files, or chat-message JSON. The same core also runs from the command line.</p></article></div><details class="privacy-details"><summary>Storage, offline use, and privacy</summary><p>The host receives normal requests for the website files. Prompt text is not sent by this app. Browser storage can be cleared, blocked, or read by other users of this browser profile. Export a backup for important work. After the first successful load and service-worker activation, the app can reopen offline; an “Offline ready” message confirms caching. No prompts are placed in share URLs. Copying into another AI tool is your choice and follows that tool’s data policy.</p></details></section>
+    <section class="contribute wrap"><div><p class="eyebrow">MAKE THE NEXT RECIPE BETTER.</p><h2>Useful beats mysterious.</h2><p>Found a better instruction? Bring the use case, an example, and a way to check it.</p></div><a class="button primary" href="https://github.com/Code-R-Love/PromptDockyard/blob/main/CONTRIBUTING.md">Contribute a recipe ↗</a></section>
+  </main>
+  <footer class="site-footer wrap"><a class="brand" href="./"><span class="brand-mark" aria-hidden="true">▤</span> Prompt<span>Dockyard</span></a><span>Made by <a href="https://github.com/Code-R-Love">Code-R-Love</a> · MIT · v1.0.0</span><a href="https://github.com/Code-R-Love/PromptDockyard/issues">Ideas & issues ↗</a></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

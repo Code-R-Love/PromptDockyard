@@ -1,0 +1,3 @@
+Summarize the supplied report for the support lead.
+Return three bullets covering impact, evidence, and next action.
+Use only supplied facts. Label missing information as unknown.

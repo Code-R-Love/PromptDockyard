@@ -1,0 +1,6 @@
+[
+  {"type":"json"},
+  {"type":"contains","value":"INV-104"},
+  {"type":"not_contains","value":"password"},
+  {"type":"max_words","value":100}
+]

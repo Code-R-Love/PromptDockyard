@@ -1,0 +1,4 @@
+{
+  "schema":"{\"vendor\": string|null, \"invoice_number\": string|null, \"currency\": string|null, \"total\": number|null}",
+  "source":"Example invoice from Harbor Stationery. Invoice INV-104. Total NZD 82.50."
+}

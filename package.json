@@ -1,0 +1,16 @@
+{
+  "name": "promptdockyard",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Build, inspect, and test reusable AI prompts. No account. No API key. No dependencies.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "bin": { "promptdockyard": "./bin/dock.mjs" },
+  "scripts": {
+    "start": "node scripts/serve.mjs",
+    "test": "node --test",
+    "check": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}
